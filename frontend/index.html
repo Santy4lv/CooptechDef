@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CoopTech Tulcán | Mora ≥ 30 días</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav">
+        <div class="brand">
+          <div class="brand-mark">CT</div>
+          <div>
+            <strong>CoopTech Tulcán</strong>
+            <span>Prevención inteligente de mora</span>
+          </div>
+        </div>
+        <a class="ghost-button" href="#top-risk">Ver top 10%</a>
+      </nav>
+
+      <section class="hero-grid">
+        <div>
+          <p class="eyebrow">MVP DevIAthon · Mora ≥ 30 días</p>
+          <h1>Perfilamiento de socios con riesgo de mora real</h1>
+          <p class="lead">
+            Dashboard preventivo para Crédito, Cobranza y Riesgos. El modelo identifica socios con
+            patrones similares a quienes ya están en mora de 30 días o más, prioriza el 10% más riesgoso
+            y estima el dinero que podría retrasarse.
+          </p>
+          <div class="actions">
+            <a class="primary-button" href="#dashboard">Explorar dashboard</a>
+            <a class="secondary-button" href="#method">Cómo funciona</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <span>Modelo IA</span>
+          <strong id="heroProbability">Cargando...</strong>
+          <small>Probabilidad promedio de mora estimada sobre clientes con crédito vigente.</small>
+        </div>
+      </section>
+    </header>
+
+    <main id="dashboard" class="container">
+      <section class="metrics">
+        <article class="metric-card">
+          <span>Total clientes evaluados</span>
+          <strong id="totalClientes">-</strong>
+        </article>
+        <article class="metric-card">
+          <span>Clientes top 10% riesgo</span>
+          <strong id="clientesTop">-</strong>
+        </article>
+        <article class="metric-card highlight">
+          <span>Monto estimado en riesgo</span>
+          <strong id="montoRiesgo">-</strong>
+        </article>
+        <article class="metric-card">
+          <span>Monto total alerta</span>
+          <strong id="montoAlerta">-</strong>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Insights</p>
+            <h2>Hallazgos clave para Crédito, Cobranza y Riesgos</h2>
+          </div>
+          <p>
+            Lecturas automáticas a partir del comportamiento transaccional y crediticio.
+            Útiles para priorizar acciones y orientar el discurso del comité.
+          </p>
+        </div>
+        <div id="insightsGrid" class="insights-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Clasificación</p>
+            <h2>Distribución de riesgo</h2>
+          </div>
+          <p id="bandsDescription">
+            La banda combina probabilidad de mora y monto estimado en riesgo. Se asigna la
+            banda más débil entre los dos criterios.
+          </p>
+        </div>
+        <div id="riskBars" class="risk-bars"></div>
+        <div id="thresholdTable" class="threshold-table"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Gráficos</p>
+            <h2>Composición y acciones</h2>
+          </div>
+          <p>Tres lecturas rápidas: cuántos socios hay en cada banda, qué porción del riesgo monetario aportan y qué acción operativa corresponde.</p>
+        </div>
+        <div class="chart-grid">
+          <article class="chart-card">
+            <h3>Socios por nivel de riesgo</h3>
+            <div id="pieClientes" class="chart-pie"></div>
+          </article>
+          <article class="chart-card">
+            <h3>Monto en riesgo por banda</h3>
+            <div id="pieMonto" class="chart-pie"></div>
+          </article>
+          <article class="chart-card">
+            <h3>Socios por acción recomendada</h3>
+            <div id="pieAcciones" class="chart-pie"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header table-tools">
+          <div>
+            <p class="eyebrow">Agencias</p>
+            <h2>Ranking de oficinas</h2>
+          </div>
+          <div class="filters">
+            <select id="oficinaSort">
+              <option value="monto_riesgo|desc">Mayor monto en riesgo</option>
+              <option value="monto_riesgo|asc">Menor monto en riesgo</option>
+              <option value="criticos|desc">Más socios Críticos</option>
+              <option value="criticos|asc">Menos socios Críticos</option>
+              <option value="altos|desc">Más socios Altos</option>
+              <option value="probabilidad_promedio|desc">Mayor probabilidad promedio</option>
+              <option value="probabilidad_promedio|asc">Menor probabilidad promedio</option>
+              <option value="saldo_vencido|desc">Mayor saldo vencido</option>
+              <option value="clientes|desc">Mayor cartera (socios)</option>
+              <option value="clientes|asc">Menor cartera (socios)</option>
+              <option value="oficina|asc">Oficina (ascendente)</option>
+            </select>
+            <select id="oficinaLimit">
+              <option value="10">Top 10</option>
+              <option value="20">Top 20</option>
+              <option value="0">Ver todas</option>
+            </select>
+          </div>
+        </div>
+        <p class="panel-note">
+          Apoya a Jefaturas de Agencia y Riesgos: identifica oficinas con concentración alta de riesgo
+          o, al revés, agencias sanas para replicar buenas prácticas.
+        </p>
+        <div class="table-wrap">
+          <table class="offices-table">
+            <thead>
+              <tr>
+                <th><button class="sort-header" data-sort="oficina">Oficina</button></th>
+                <th><button class="sort-header" data-sort="clientes">Socios</button></th>
+                <th><button class="sort-header" data-sort="criticos">Críticos</button></th>
+                <th><button class="sort-header" data-sort="altos">Altos</button></th>
+                <th><button class="sort-header" data-sort="probabilidad_promedio">Prob. promedio</button></th>
+                <th><button class="sort-header" data-sort="saldo_vencido">Saldo vencido</button></th>
+                <th><button class="sort-header" data-sort="monto_riesgo">Monto en riesgo</button></th>
+              </tr>
+            </thead>
+            <tbody id="oficinasTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Producto</p>
+            <h2>Exposición por tipo de cartera</h2>
+          </div>
+          <p>Distribución del monto estimado en riesgo según el producto de crédito.</p>
+        </div>
+        <div id="carteraBars" class="cartera-bars"></div>
+      </section>
+
+      <section id="top-risk" class="panel">
+        <div class="panel-header table-tools">
+          <div>
+            <p class="eyebrow">Prioridad operativa</p>
+            <h2>Clientes más riesgosos</h2>
+          </div>
+          <div class="filters">
+            <input id="searchInput" type="search" placeholder="Buscar cliente, oficina o estado..." />
+            <select id="riskFilter">
+              <option value="Todos">Todos</option>
+              <option value="Crítico">Crítico</option>
+              <option value="Alto">Alto</option>
+              <option value="Medio">Medio</option>
+              <option value="Bajo">Bajo</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Socio</th>
+                <th>Riesgo</th>
+                <th>Prob. / Monto</th>
+                <th>Monto riesgo</th>
+                <th>Saldo vencido</th>
+                <th>Días mora</th>
+                <th>Oficina</th>
+                <th>Acción sugerida</th>
+              </tr>
+            </thead>
+            <tbody id="clientesTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="method" class="method-grid">
+        <article class="panel">
+          <p class="eyebrow">Datos usados</p>
+          <h2>Señales transaccionales y crediticias</h2>
+          <p>
+            El MVP cruza ahorro, movimientos y sabanas de crédito. La predicción usa el modelo ya
+            entrenado y el monto en riesgo se calcula como probabilidad de mora por saldo pendiente.
+          </p>
+        </article>
+        <article class="panel">
+          <p class="eyebrow">Uso recomendado</p>
+          <h2>Prevención antes de cobranza reactiva</h2>
+          <p>
+            El top 10% permite enfocar llamadas, renegociación temprana o seguimiento de agencias
+            en los socios donde el impacto financiero esperado es mayor.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <script src="data/dashboard.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
